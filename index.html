@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amarta — Five Private Residences, One Cliff</title>
+<meta name="description" content="Amarta: five private cliff residences in Bali, held for those who value what cannot be booked twice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AMARTA — Design Tokens
+   ============================================================ */
+:root{
+  --ink:#0A1310;
+  --ink-2:#0F1D18;
+  --ink-3:#152922;
+  --sand:#EFE7D6;
+  --sand-dim:#C9BFA9;
+  --brass:#BA9158;
+  --brass-light:#D9BA88;
+  --brass-dim:#725A38;
+  --jade:#25392E;
+  --mist:#94A69B;
+  --line:rgba(186,145,88,.22);
+  --serif:'Fraunces',serif;
+  --sans:'Manrope',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2rem; --s5:3rem;
+  --s6:4.5rem; --s7:6rem; --s8:9rem;
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--sand);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+ul{list-style:none;}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:400; line-height:1.08; letter-spacing:-.01em;}
+
+::selection{background:var(--brass); color:var(--ink);}
+
+:focus-visible{outline:2px solid var(--brass-light); outline-offset:3px;}
+
+.container{
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 var(--s4);
+}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--brass-light);
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  margin-bottom:var(--s3);
+}
+.eyebrow::before{
+  content:'';
+  width:28px; height:1px;
+  background:var(--brass);
+  display:inline-block;
+}
+
+.section{
+  position:relative;
+  padding:var(--s8) 0;
+  border-top:1px solid var(--line);
+}
+.section-head{
+  max-width:640px;
+  margin-bottom:var(--s6);
+}
+.section-head h2{
+  font-size:clamp(2rem,4.4vw,3.2rem);
+}
+.section-head p{
+  margin-top:var(--s3);
+  color:var(--mist);
+  font-size:1.05rem;
+  max-width:52ch;
+}
+.section-light{
+  background:var(--sand);
+  color:var(--ink-2);
+}
+.section-light .eyebrow{color:var(--brass-dim);}
+.section-light .section-head p{color:#5C6A61;}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  font-family:var(--mono);
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:1rem 1.9rem;
+  border:1px solid var(--brass);
+  color:var(--sand);
+  transition:background .4s var(--ease), color .4s var(--ease);
+}
+.btn:hover{background:var(--brass); color:var(--ink);}
+.btn-solid{background:var(--brass); color:var(--ink);}
+.btn-solid:hover{background:var(--brass-light); border-color:var(--brass-light);}
+.btn-dark{border-color:var(--brass-dim); color:var(--ink-2);}
+.btn-dark:hover{background:var(--ink-2); color:var(--sand);}
+
+/* reveal-on-scroll */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+  .reveal{opacity:1; transform:none;}
+}
+
+/* ============================================================
+   MERIDIAN — signature scroll element
+   A single brass line the eye follows down the page, marking the
+   emotional arc the whole site is built to move a guest through:
+   Emotion -> Curiosity -> Trust -> Desire -> Reservation.
+   ============================================================ */
+.meridian{
+  position:fixed;
+  left:2.6rem; top:50%;
+  transform:translateY(-50%);
+  height:64vh;
+  width:1px;
+  display:none;
+  z-index:40;
+}
+.meridian-track{
+  position:absolute; inset:0;
+  background:var(--line);
+}
+.meridian-fill{
+  position:absolute; left:0; top:0; width:100%; height:0%;
+  background:var(--brass);
+  transition:height .1s linear;
+}
+.meridian-dot{
+  position:absolute; left:50%; top:0%;
+  width:7px; height:7px; border-radius:50%;
+  background:var(--brass-light);
+  box-shadow:0 0 12px 2px rgba(217,186,136,.6);
+  transform:translate(-50%,-50%);
+  transition:top .1s linear;
+}
+.meridian-ticks{position:absolute; inset:0;}
+.meridian-tick{
+  position:absolute; left:14px;
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.18em;
+  color:var(--mist); white-space:nowrap;
+  opacity:.45; transition:opacity .4s var(--ease), color .4s var(--ease);
+}
+.meridian-tick.active{opacity:1; color:var(--brass-light);}
+@media (min-width:1200px){ .meridian{display:block;} }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  padding:1.6rem 0;
+  transition:padding .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  padding:1rem 0;
+  background:rgba(10,19,16,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav .container{display:flex; align-items:center; justify-content:space-between;}
+.wordmark{
+  font-family:var(--serif); font-style:italic; font-size:1.35rem; letter-spacing:.02em;
+}
+.nav-links{display:none; gap:var(--s5); font-family:var(--mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase;}
+.nav-links a{position:relative; padding-bottom:4px; color:var(--sand-dim); transition:color .3s;}
+.nav-links a:hover{color:var(--brass-light);}
+@media (min-width:900px){ .nav-links{display:flex;} }
+.nav-cta{display:none;}
+@media (min-width:900px){ .nav-cta{display:inline-flex;} }
+.nav-burger{display:flex; flex-direction:column; gap:5px; width:26px;}
+@media (min-width:900px){ .nav-burger{display:none;} }
+.nav-burger span{height:1px; background:var(--sand); display:block;}
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:60;
+  background:var(--ink-2);
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  gap:var(--s4); padding:0 var(--s5);
+  transform:translateY(-100%); transition:transform .5s var(--ease);
+}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{font-family:var(--serif); font-size:2rem; font-style:italic;}
+.mobile-close{position:absolute; top:1.6rem; right:var(--s4); font-family:var(--mono); font-size:.8rem; letter-spacing:.14em;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex; align-items:flex-end;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 15% -10%, #1C3A2D 0%, transparent 55%),
+    radial-gradient(90% 70% at 90% 10%, #0F2B33 0%, transparent 60%),
+    linear-gradient(180deg,#0A1310 0%, #0A1310 55%, #060B09 100%);
+}
+.hero-sky{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, #16241D 0%, #0A1310 60%);
+  opacity:.9;
+}
+.hero-cliff{
+  position:absolute; left:0; right:0; bottom:0; height:46%;
+  filter:drop-shadow(0 -6px 40px rgba(0,0,0,.5));
+}
+.hero-stars{position:absolute; inset:0; opacity:.55;}
+.hero-inner{
+  position:relative; z-index:2;
+  width:100%; padding:0 var(--s4) var(--s7);
+}
+.hero-eyebrow{
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--brass-light); margin-bottom:var(--s3);
+}
+.hero h1{
+  font-size:clamp(2.6rem, 6.6vw, 5.4rem);
+  font-style:italic;
+  max-width:14ch;
+  color:var(--sand);
+}
+.hero-sub{
+  margin-top:var(--s4);
+  max-width:44ch;
+  font-size:1.1rem;
+  color:var(--sand-dim);
+}
+.hero-actions{display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:var(--s5);}
+.hero-scroll{
+  position:absolute; right:var(--s4); bottom:var(--s4); z-index:2;
+  display:flex; align-items:center; gap:.8rem;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.16em; color:var(--mist);
+  text-transform:uppercase;
+}
+.hero-scroll .line{width:1px; height:44px; background:linear-gradient(var(--brass), transparent); animation:scrollLine 2.4s var(--ease) infinite;}
+@keyframes scrollLine{0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 50.01%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;}}
+
+/* ============================================================
+   SPLIT LAYOUT (used by philosophy / concierge etc.)
+   ============================================================ */
+.split{
+  display:grid; gap:var(--s6);
+  grid-template-columns:1fr;
+  align-items:center;
+}
+@media (min-width:900px){ .split{grid-template-columns:1fr 1fr;} }
+.split.reverse .split-visual{order:-1;}
+@media (min-width:900px){ .split.reverse .split-visual{order:2;} }
+
+.plate{
+  aspect-ratio:4/5; width:100%; position:relative; overflow:hidden;
+  border:1px solid var(--line);
+}
+.plate-caption{
+  position:absolute; left:var(--s3); bottom:var(--s3);
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--brass-light); opacity:.8;
+}
+
+/* ============================================================
+   FIVE — scarcity section
+   ============================================================ */
+.five-grid{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line);
+}
+.five-cell{
+  background:var(--ink); aspect-ratio:1/1.15;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.6rem; position:relative;
+}
+.five-cell .num{font-family:var(--serif); font-style:italic; font-size:clamp(1.6rem,3vw,2.4rem); color:var(--brass-light);}
+.five-cell .tag{font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; color:var(--mist); text-transform:uppercase; text-align:center; padding:0 .4rem;}
+.five-cell.locked{opacity:.4;}
+.five-cell.locked .tag{color:var(--brass-dim);}
+@media (max-width:700px){ .five-grid{grid-template-columns:repeat(5,1fr);} .five-cell .tag{display:none;} }
+
+/* ============================================================
+   VILLA COLLECTION
+   ============================================================ */
+.villa-rail{
+  display:flex; gap:var(--s4); overflow-x:auto; scroll-snap-type:x mandatory;
+  padding-bottom:var(--s3); margin:0 calc(var(--s4) * -1); padding-left:var(--s4); padding-right:var(--s4);
+  scrollbar-width:none;
+}
+.villa-rail::-webkit-scrollbar{display:none;}
+.villa-card{
+  scroll-snap-align:start;
+  min-width:min(420px,84vw);
+  border:1px solid var(--line);
+  display:flex; flex-direction:column;
+}
+.villa-visual{aspect-ratio:5/4; position:relative; overflow:hidden;}
+.villa-body{padding:var(--s4);}
+.villa-index{font-family:var(--serif); font-style:italic; color:var(--brass-light); font-size:1.1rem;}
+.villa-body h3{font-size:1.6rem; margin-top:.5rem;}
+.villa-line{font-family:var(--serif); font-style:italic; color:var(--sand-dim); margin-top:.5rem;}
+.villa-meta{
+  margin-top:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; color:var(--mist); text-transform:uppercase;
+  display:flex; gap:1.2rem; flex-wrap:wrap;
+}
+.villa-controls{display:flex; justify-content:flex-end; gap:.8rem; margin-top:var(--s3);}
+.rail-btn{
+  width:44px; height:44px; border:1px solid var(--brass-dim); display:flex; align-items:center; justify-content:center;
+  transition:background .3s, border-color .3s;
+}
+.rail-btn:hover{background:var(--brass); border-color:var(--brass);}
+.rail-btn:hover svg{stroke:var(--ink);}
+.rail-btn svg{stroke:var(--sand); transition:stroke .3s;}
+
+/* ============================================================
+   EXPERIENCES GRID
+   ============================================================ */
+.exp-grid{display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+@media (min-width:700px){ .exp-grid{grid-template-columns:1fr 1fr;} }
+.exp-cell{background:var(--ink); padding:var(--s5); display:flex; flex-direction:column; gap:var(--s3); min-height:260px;}
+.exp-icon{width:38px; height:38px; stroke:var(--brass-light); fill:none; stroke-width:1.1;}
+.exp-cell h3{font-size:1.5rem; font-style:italic;}
+.exp-cell p{color:var(--mist); font-size:.96rem; max-width:34ch;}
+
+/* ============================================================
+   CONCIERGE — before/during/after
+   ============================================================ */
+.bda{display:grid; grid-template-columns:1fr; gap:var(--s5); margin-top:var(--s5);}
+@media (min-width:800px){ .bda{grid-template-columns:repeat(3,1fr);} }
+.bda-item{border-top:1px solid var(--brass); padding-top:var(--s3);}
+.bda-item .eyebrow{margin-bottom:.8rem;}
+.bda-item p{color:var(--mist);}
+
+/* ============================================================
+   ARRIVAL JOURNEY — legitimate sequence, numbered
+   ============================================================ */
+.timeline{position:relative; margin-top:var(--s6);}
+.timeline::before{
+  content:''; position:absolute; left:64px; top:0; bottom:0; width:1px; background:var(--line);
+}
+@media (max-width:640px){ .timeline::before{left:34px;} }
+.tl-item{
+  position:relative; display:grid; grid-template-columns:64px 1fr; gap:var(--s4);
+  padding:var(--s4) 0; border-top:1px solid var(--line);
+}
+@media (max-width:640px){ .tl-item{grid-template-columns:34px 1fr;} }
+.tl-item:first-child{border-top:none;}
+.tl-num{font-family:var(--mono); font-size:.78rem; color:var(--brass-light); padding-top:.2rem;}
+.tl-dot{
+  position:absolute; left:60px; top:calc(var(--s4) + .25rem); width:9px; height:9px; border-radius:50%;
+  background:var(--ink); border:1px solid var(--brass);
+}
+@media (max-width:640px){ .tl-dot{left:30px;} }
+.tl-content h4{font-size:1.25rem; font-weight:500; font-family:var(--sans); font-weight:600;}
+.tl-content p{color:var(--mist); margin-top:.4rem; max-width:52ch; font-size:.95rem;}
+
+/* ============================================================
+   GALLERY — generative mood panels (no stock photography)
+   ============================================================ */
+.gallery-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+@media (min-width:800px){ .gallery-grid{grid-template-columns:repeat(3,1fr);} }
+.mood{aspect-ratio:1/1; position:relative; overflow:hidden;}
+.mood span{
+  position:absolute; left:var(--s3); bottom:var(--s3); font-family:var(--mono); font-size:.62rem;
+  letter-spacing:.2em; text-transform:uppercase; color:rgba(239,231,214,.85);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testi{max-width:760px; margin:0 auto; text-align:center;}
+.testi-quote{font-family:var(--serif); font-style:italic; font-size:clamp(1.4rem,3vw,2.1rem); line-height:1.4;}
+.testi-attr{margin-top:var(--s4); font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-light);}
+.testi-dots{display:flex; justify-content:center; gap:.6rem; margin-top:var(--s5);}
+.testi-dots button{width:7px; height:7px; border-radius:50%; background:var(--brass-dim);}
+.testi-dots button.active{background:var(--brass-light);}
+
+/* ============================================================
+   AWARDS
+   ============================================================ */
+.awards-row{
+  display:flex; flex-wrap:wrap; gap:var(--s6); justify-content:space-between;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:var(--s5) 0;
+}
+.award{max-width:260px;}
+.award .eyebrow{margin-bottom:.6rem;}
+.award p{font-family:var(--serif); font-style:italic; font-size:1.1rem; color:var(--sand-dim);}
+
+/* ============================================================
+   RESERVATION — stepper
+   ============================================================ */
+.reserve-wrap{background:var(--jade); border:1px solid var(--line); padding:var(--s5);}
+@media (min-width:700px){ .reserve-wrap{padding:var(--s6);} }
+.stepper-head{display:flex; gap:var(--s3); flex-wrap:wrap; margin-bottom:var(--s5); font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;}
+.step-pill{color:var(--mist); padding-bottom:.6rem; border-bottom:2px solid transparent;}
+.step-pill.active{color:var(--brass-light); border-color:var(--brass);}
+.step-pane{display:none;}
+.step-pane.active{display:block;}
+.field-label{display:block; font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mist); margin-bottom:.6rem;}
+.field{
+  width:100%; background:transparent; border:1px solid var(--brass-dim); color:var(--sand);
+  padding:.9rem 1rem; font-family:var(--sans); font-size:.95rem; margin-bottom:var(--s4);
+}
+.field:focus{border-color:var(--brass-light);}
+.field-row{display:grid; grid-template-columns:1fr; gap:var(--s3);}
+@media (min-width:600px){ .field-row{grid-template-columns:1fr 1fr;} }
+.choice-grid{display:grid; grid-template-columns:1fr; gap:var(--s3); margin-bottom:var(--s3);}
+@media (min-width:640px){ .choice-grid{grid-template-columns:1fr 1fr;} }
+.choice-card{
+  border:1px solid var(--brass-dim); padding:1.2rem; cursor:pointer; transition:border-color .3s, background .3s;
+}
+.choice-card input{display:none;}
+.choice-card .cname{font-family:var(--serif); font-style:italic; font-size:1.1rem;}
+.choice-card .cmeta{font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; color:var(--mist); margin-top:.4rem; text-transform:uppercase;}
+.choice-card.checked, .choice-card:hover{border-color:var(--brass);}
+.choice-card.checked{background:rgba(186,145,88,.08);}
+.step-actions{display:flex; justify-content:space-between; margin-top:var(--s4); gap:var(--s3);}
+.summary-line{display:flex; justify-content:space-between; padding:.75rem 0; border-bottom:1px solid var(--line); font-size:.92rem;}
+.summary-line span:first-child{color:var(--mist); font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;}
+.confirm-pane{text-align:center; padding:var(--s5) 0;}
+.confirm-pane h3{font-size:1.8rem; margin-bottom:var(--s3);}
+.confirm-pane p{color:var(--mist); max-width:44ch; margin:0 auto;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-item{border-top:1px solid var(--line); padding:var(--s4) 0;}
+.faq-item:last-child{border-bottom:1px solid var(--line);}
+.faq-q{
+  display:flex; justify-content:space-between; align-items:center; gap:var(--s3);
+  width:100%; text-align:left; font-family:var(--serif); font-size:1.2rem; font-style:italic;
+}
+.faq-q .plus{font-family:var(--mono); font-size:1.2rem; color:var(--brass-light); transition:transform .35s var(--ease); flex-shrink:0;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .45s var(--ease);}
+.faq-a p{color:var(--mist); padding-top:var(--s3); max-width:60ch; font-size:.96rem;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--ink-2); padding:var(--s7) 0 var(--s4); border-top:1px solid var(--line);}
+.foot-grid{display:grid; grid-template-columns:1fr; gap:var(--s5); padding-bottom:var(--s6);}
+@media (min-width:800px){ .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;} }
+.foot-brand .wordmark{font-size:1.6rem;}
+.foot-brand p{margin-top:var(--s3); color:var(--mist); max-width:32ch; font-size:.92rem;}
+.foot-col h5{font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-light); margin-bottom:var(--s3);}
+.foot-col a, .foot-col p{display:block; color:var(--sand-dim); font-size:.9rem; margin-bottom:.7rem;}
+.foot-col a:hover{color:var(--brass-light);}
+.foot-bottom{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s3);
+  padding-top:var(--s4); border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; color:var(--mist); text-transform:uppercase;
+}
+
+/* ============================================================
+   MOBILE THUMB CTA
+   ============================================================ */
+.thumb-cta{
+  position:fixed; left:var(--s3); right:var(--s3); bottom:var(--s3); z-index:45;
+  display:flex; justify-content:center;
+  transform:translateY(120%); transition:transform .5s var(--ease);
+}
+.thumb-cta.show{transform:translateY(0);}
+.thumb-cta a{width:100%; justify-content:center; background:var(--brass); color:var(--ink); border-color:var(--brass);}
+@media (min-width:900px){ .thumb-cta{display:none;} }
+</style>
+</head>
+<body>
+
+<!-- MERIDIAN — the emotional-arc scroll line -->
+<div class="meridian" aria-hidden="true">
+  <div class="meridian-track"></div>
+  <div class="meridian-fill" id="meridianFill"></div>
+  <div class="meridian-dot" id="meridianDot"></div>
+  <div class="meridian-ticks">
+    <div class="meridian-tick" data-stage="0" style="top:2%">EMOTION</div>
+    <div class="meridian-tick" data-stage="1" style="top:26%">CURIOSITY</div>
+    <div class="meridian-tick" data-stage="2" style="top:50%">TRUST</div>
+    <div class="meridian-tick" data-stage="3" style="top:74%">DESIRE</div>
+    <div class="meridian-tick" data-stage="4" style="top:97%">RESERVATION</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#top" class="wordmark">Amarta</a>
+    <div class="nav-links">
+      <a href="#villas">Residences</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#concierge">Concierge</a>
+      <a href="#journey">Journey</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#reserve" class="btn nav-cta">Request to Reserve</a>
+    <button class="nav-burger" id="burgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="closeMenu">CLOSE</button>
+  <a href="#villas">Residences</a>
+  <a href="#experiences">Experiences</a>
+  <a href="#concierge">Concierge</a>
+  <a href="#journey">Journey</a>
+  <a href="#faq">FAQ</a>
+  <a href="#reserve">Reserve</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-sky"></div>
+    <svg class="hero-stars" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="stars" width="140" height="140" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="18" r="1" fill="#EFE7D6" opacity=".5"/>
+        <circle cx="70" cy="60" r="1.2" fill="#EFE7D6" opacity=".35"/>
+        <circle cx="110" cy="20" r="1" fill="#D9BA88" opacity=".5"/>
+        <circle cx="40" cy="100" r="1" fill="#EFE7D6" opacity=".4"/>
+        <circle cx="100" cy="110" r="1.4" fill="#EFE7D6" opacity=".3"/>
+      </pattern></defs>
+      <rect width="100%" height="60%" fill="url(#stars)"/>
+    </svg>
+    <svg class="hero-cliff" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,400 L0,180 C220,140 300,260 460,220 C620,180 700,60 900,90 C1080,116 1160,220 1300,200 C1380,188 1420,210 1440,220 L1440,400 Z" fill="#0D1B15"/>
+      <path d="M0,400 L0,260 C260,230 340,320 520,300 C680,282 760,220 960,240 C1120,256 1220,300 1440,290 L1440,400 Z" fill="#081410"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="container">
+        <div class="hero-eyebrow reveal in">BALI &nbsp;·&nbsp; FIVE RESIDENCES ONLY</div>
+        <h1 class="reveal in">The sea keeps few secrets. This is one of them.</h1>
+        <p class="hero-sub reveal in reveal-delay-1">Five private residences, carved into a single cliff, held for those who value what cannot be booked twice.</p>
+        <div class="hero-actions reveal in reveal-delay-2">
+          <a href="#five" class="btn btn-solid">Begin the Journey</a>
+          <a href="#reserve" class="btn">Request to Reserve</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- PHILOSOPHY OF PRIVACY -->
+  <section class="section" id="philosophy">
+    <div class="container">
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal">The Philosophy</div>
+          <h2 class="reveal">Privacy is not the absence of people. It is the presence of choice.</h2>
+          <p style="margin-top:1.5rem; color:var(--mist); max-width:48ch;" class="reveal reveal-delay-1">
+            Most hospitality is built to be seen — reviewed, tagged, compared. Amarta was built to be chosen quietly, and kept that way. You decide who knows you are here, what the staff anticipates without being asked, and when — if ever — the outside world is allowed to reach you.
+          </p>
+          <p style="margin-top:1.2rem; color:var(--mist); max-width:48ch;" class="reveal reveal-delay-2">
+            Nothing here is designed to impress a crowd. It is designed to answer to one household at a time.
+          </p>
+        </div>
+        <div class="split-visual reveal reveal-delay-1">
+          <div class="plate" style="background:radial-gradient(120% 100% at 30% 20%, #24392E 0%, #0A1310 70%);">
+            <span class="plate-caption">Private Terrace, Dusk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLY FIVE -->
+  <section class="section" id="five">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">The Number</div>
+        <h2 class="reveal">Five. Not fifty. Not five hundred.</h2>
+        <p class="reveal reveal-delay-1">Each residence was built once, and will not be built again. There is no expansion planned, no sixth villa on a future map. Scarcity, here, is not a marketing device — it is an architectural decision made before the first stone was cut.</p>
+      </div>
+      <div class="five-grid reveal reveal-delay-2">
+        <div class="five-cell"><span class="num">I</span><span class="tag">Ocean King Suite</span></div>
+        <div class="five-cell"><span class="num">II</span><span class="tag">Sky Infinity Villa</span></div>
+        <div class="five-cell"><span class="num">III</span><span class="tag">Emperor Cliff<br>Sanctuary</span></div>
+        <div class="five-cell locked"><span class="num">IV</span><span class="tag">By Invitation</span></div>
+        <div class="five-cell locked"><span class="num">V</span><span class="tag">By Invitation</span></div>
+      </div>
+      <p style="margin-top:1.2rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; color:var(--mist); text-transform:uppercase;">Residences IV and V are shown only to confirmed guests.</p>
+    </div>
+  </section>
+
+  <!-- VILLA COLLECTION -->
+  <section class="section" id="villas">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">The Residences</div>
+        <h2 class="reveal">Three you may see. Two you must be invited to.</h2>
+      </div>
+    </div>
+    <div class="container">
+      <div class="villa-rail" id="villaRail">
+        <article class="villa-card reveal">
+          <div class="villa-visual" style="background:linear-gradient(160deg,#0F2B33,#0A1310 65%);"></div>
+          <div class="villa-body">
+            <div class="villa-index">I</div>
+            <h3>Ocean King Suite</h3>
+            <p class="villa-line">Where the horizon becomes the ceiling.</p>
+            <div class="villa-meta">
+              <span>420 M²</span><span>Ocean Front</span><span>Private Infinity Pool</span>
+            </div>
+          </div>
+        </article>
+        <article class="villa-card reveal reveal-delay-1">
+          <div class="villa-visual" style="background:linear-gradient(160deg,#1C3A2D,#0A1310 65%);"></div>
+          <div class="villa-body">
+            <div class="villa-index">II</div>
+            <h3>Sky Infinity Villa</h3>
+            <p class="villa-line">Above the clouds, below the stars.</p>
+            <div class="villa-meta">
+              <span>380 M²</span><span>Cliff Summit</span><span>Glass Pavilion</span>
+            </div>
+          </div>
+        </article>
+        <article class="villa-card reveal reveal-delay-2">
+          <div class="villa-visual" style="background:linear-gradient(160deg,#25392E,#0A1310 65%);"></div>
+          <div class="villa-body">
+            <div class="villa-index">III</div>
+            <h3>Emperor Cliff Sanctuary</h3>
+            <p class="villa-line">The residence the island was named for.</p>
+            <div class="villa-meta">
+              <span>560 M²</span><span>Full Cliff</span><span>Private Elevator to Sea</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="villa-controls">
+        <button class="rail-btn" id="railPrev" aria-label="Previous residence"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 2 4 8l6 6" fill="none" stroke-width="1.4"/></svg></button>
+        <button class="rail-btn" id="railNext" aria-label="Next residence"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 2l6 6-6 6" fill="none" stroke-width="1.4"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED EXPERIENCES -->
+  <section class="section" id="experiences">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">Beyond the Villa</div>
+        <h2 class="reveal">The residence is where it begins.</h2>
+        <p class="reveal reveal-delay-1">What follows is arranged around your calendar, not the other way around.</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-cell reveal">
+          <svg class="exp-icon" viewBox="0 0 40 40"><path d="M6 26 L20 10 L34 26 Z"/><path d="M4 30 Q20 22 36 30" /><circle cx="20" cy="18" r="2"/></svg>
+          <h3>Private Yacht</h3>
+          <p>A vessel, yours alone, for as long as the horizon holds.</p>
+        </div>
+        <div class="exp-cell reveal reveal-delay-1">
+          <svg class="exp-icon" viewBox="0 0 40 40"><path d="M4 22 L30 22 L36 14 L22 14 L4 22 Z"/><path d="M14 22 L10 30 L16 30 L18 22"/></svg>
+          <h3>Private Jet</h3>
+          <p>Depart when you decide arrival begins.</p>
+        </div>
+        <div class="exp-cell reveal reveal-delay-2">
+          <svg class="exp-icon" viewBox="0 0 40 40"><circle cx="20" cy="16" r="6"/><path d="M20 22 L20 32 M12 32 L28 32 M8 12 L4 10 M32 12 L36 10"/></svg>
+          <h3>Helicopter Transfer</h3>
+          <p>Fourteen minutes from the airport. No road in between.</p>
+        </div>
+        <div class="exp-cell reveal reveal-delay-3">
+          <svg class="exp-icon" viewBox="0 0 40 40"><path d="M14 18 C14 10 26 10 26 18 L26 20 L14 20 Z"/><path d="M12 20 L28 20 L27 30 L13 30 Z"/></svg>
+          <h3>Michelin Chef in Residence</h3>
+          <p>A kitchen that travels with its reputation intact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCIERGE -->
+  <section class="section" id="concierge">
+    <div class="container">
+      <div class="split reverse">
+        <div>
+          <div class="eyebrow reveal">The Butler, Not the Staff</div>
+          <h2 class="reveal">One person answers. Every time.</h2>
+          <p style="margin-top:1.5rem; color:var(--mist); max-width:46ch;" class="reveal reveal-delay-1">A single Personal Concierge is assigned before you land, and stays assigned until well after you've gone.</p>
+          <div class="bda">
+            <div class="bda-item reveal">
+              <div class="eyebrow">Before</div>
+              <p>Preferences are noted before you arrive — allergies, temperature, silence.</p>
+            </div>
+            <div class="bda-item reveal reveal-delay-1">
+              <div class="eyebrow">During</div>
+              <p>One point of contact, day or night, for anything the island cannot answer alone.</p>
+            </div>
+            <div class="bda-item reveal reveal-delay-2">
+              <div class="eyebrow">After</div>
+              <p>The relationship doesn't end at departure. Neither does the memory.</p>
+            </div>
+          </div>
+        </div>
+        <div class="split-visual reveal reveal-delay-1">
+          <div class="plate" style="background:radial-gradient(120% 100% at 70% 30%, #2E4A3E 0%, #0A1310 75%);">
+            <span class="plate-caption">Concierge Notes, Handwritten</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARRIVAL JOURNEY -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">The Arrival</div>
+        <h2 class="reveal">A journey with six steps. You'll only notice the first and the last.</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-num">01</div><div class="tl-content"><h4>Reservation Confirmed</h4><p>Your request is reviewed personally — never auto-approved — and confirmed within one hour.</p></div></div>
+        <div class="tl-item reveal reveal-delay-1"><div class="tl-dot"></div><div class="tl-num">02</div><div class="tl-content"><h4>Personal Concierge Assigned</h4><p>One name, one number, available for the length of your stay and the weeks around it.</p></div></div>
+        <div class="tl-item reveal reveal-delay-2"><div class="tl-dot"></div><div class="tl-num">03</div><div class="tl-content"><h4>Private Airport Pickup</h4><p>By car or by air, depending on how you'd like the island to first appear.</p></div></div>
+        <div class="tl-item reveal reveal-delay-3"><div class="tl-dot"></div><div class="tl-num">04</div><div class="tl-content"><h4>Cliff-Side Check-In</h4><p>No desk, no queue. Check-in happens on your terrace, with a drink already poured.</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-num">05</div><div class="tl-content"><h4>Stay Experience Begins</h4><p>The schedule is yours. The concierge simply removes the friction from it.</p></div></div>
+        <div class="tl-item reveal reveal-delay-1"><div class="tl-dot"></div><div class="tl-num">06</div><div class="tl-content"><h4>Departure, on Your Terms</h4><p>Late check-out is assumed, not requested. The goodbye is arranged, not rushed.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">In Light &amp; Shadow</div>
+        <h2 class="reveal">Six moods. No captions needed, but here they are.</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="mood reveal" style="background:radial-gradient(120% 100% at 20% 0%, #1C3A2D, #081410 70%);"><span>Dusk</span></div>
+        <div class="mood reveal reveal-delay-1" style="background:radial-gradient(120% 100% at 80% 20%, #2E4A3E, #0A1310 70%);"><span>Stone</span></div>
+        <div class="mood reveal reveal-delay-2" style="background:radial-gradient(120% 100% at 50% 100%, #0F2B33, #081410 70%);"><span>Tide</span></div>
+        <div class="mood reveal" style="background:radial-gradient(120% 100% at 10% 90%, #16281F, #060B09 70%);"><span>Silence</span></div>
+        <div class="mood reveal reveal-delay-1" style="background:radial-gradient(120% 100% at 90% 80%, #25392E, #0A1310 70%);"><span>Salt Air</span></div>
+        <div class="mood reveal reveal-delay-2" style="background:radial-gradient(120% 100% at 50% 0%, #3A2E1C, #0A1310 70%);"><span>Afterglow</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-light" id="testimonials">
+    <div class="container">
+      <div class="testi">
+        <div class="testi-quote reveal" id="testiQuote">"We told no one where we were. Two weeks later, we still hadn't wanted to."</div>
+        <div class="testi-attr reveal reveal-delay-1" id="testiAttr">A Founder, Singapore</div>
+        <div class="testi-dots" id="testiDots">
+          <button class="active" data-i="0" aria-label="Testimonial 1"></button>
+          <button data-i="1" aria-label="Testimonial 2"></button>
+          <button data-i="2" aria-label="Testimonial 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="section section-light" id="awards">
+    <div class="container">
+      <div class="eyebrow reveal">Recognition</div>
+      <div class="awards-row">
+        <div class="award reveal"><div class="eyebrow">International Travel Press</div><p>Named among the season's most private island retreats.</p></div>
+        <div class="award reveal reveal-delay-1"><div class="eyebrow">Design &amp; Architecture Circle</div><p>Cited for cliff-integrated residential design.</p></div>
+        <div class="award reveal reveal-delay-2"><div class="eyebrow">Concierge Guild</div><p>Recognized for single-point-of-contact hospitality.</p></div>
+      </div>
+      <p style="margin-top:1.2rem; font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; color:#8C9A93; text-transform:uppercase;">Placeholder credentials — replace with Amarta's verified press and awards before launch.</p>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="section" id="reserve">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">Request to Reserve</div>
+        <h2 class="reveal">Choose your sanctuary.</h2>
+        <p class="reveal reveal-delay-1">This is a request, not a booking engine. Every reservation is reviewed by your future concierge before it is confirmed.</p>
+      </div>
+
+      <div class="reserve-wrap reveal reveal-delay-2">
+        <div class="stepper-head" id="stepperHead">
+          <div class="step-pill active" data-step="0">01 · Residence</div>
+          <div class="step-pill" data-step="1">02 · Dates</div>
+          <div class="step-pill" data-step="2">03 · Experiences</div>
+          <div class="step-pill" data-step="3">04 · Guest Info</div>
+          <div class="step-pill" data-step="4">05 · Summary</div>
+        </div>
+
+        <form id="reserveForm">
+          <!-- Step 1: residence -->
+          <div class="step-pane active" data-pane="0">
+            <div class="choice-grid" id="residenceChoices">
+              <label class="choice-card"><input type="radio" name="residence" value="Ocean King Suite" checked><div class="cname">Ocean King Suite</div><div class="cmeta">Ocean Front · 420 M²</div></label>
+              <label class="choice-card"><input type="radio" name="residence" value="Sky Infinity Villa"><div class="cname">Sky Infinity Villa</div><div class="cmeta">Cliff Summit · 380 M²</div></label>
+              <label class="choice-card"><input type="radio" name="residence" value="Emperor Cliff Sanctuary"><div class="cname">Emperor Cliff Sanctuary</div><div class="cmeta">Full Cliff · 560 M²</div></label>
+              <label class="choice-card"><input type="radio" name="residence" value="By Invitation (IV or V)"><div class="cname">By Invitation</div><div class="cmeta">Residence IV or V</div></label>
+            </div>
+            <div class="step-actions"><span></span><button type="button" class="btn btn-solid step-next">Continue</button></div>
+          </div>
+
+          <!-- Step 2: dates -->
+          <div class="step-pane" data-pane="1">
+            <div class="field-row">
+              <div><label class="field-label">Arrival</label><input type="date" class="field" name="arrival"></div>
+              <div><label class="field-label">Departure</label><input type="date" class="field" name="departure"></div>
+            </div>
+            <div class="step-actions"><button type="button" class="btn btn-dark step-back">Back</button><button type="button" class="btn btn-solid step-next">Continue</button></div>
+          </div>
+
+          <!-- Step 3: experiences -->
+          <div class="step-pane" data-pane="2">
+            <div class="choice-grid" id="experienceChoices">
+              <label class="choice-card"><input type="checkbox" name="exp" value="Private Yacht"><div class="cname">Private Yacht</div></label>
+              <label class="choice-card"><input type="checkbox" name="exp" value="Private Jet"><div class="cname">Private Jet</div></label>
+              <label class="choice-card"><input type="checkbox" name="exp" value="Helicopter Transfer"><div class="cname">Helicopter Transfer</div></label>
+              <label class="choice-card"><input type="checkbox" name="exp" value="Michelin Chef in Residence"><div class="cname">Michelin Chef in Residence</div></label>
+            </div>
+            <div class="step-actions"><button type="button" class="btn btn-dark step-back">Back</button><button type="button" class="btn btn-solid step-next">Continue</button></div>
+          </div>
+
+          <!-- Step 4: guest info -->
+          <div class="step-pane" data-pane="3">
+            <div class="field-row">
+              <div><label class="field-label">Full Name</label><input type="text" class="field" name="name" required></div>
+              <div><label class="field-label">Email</label><input type="email" class="field" name="email" required></div>
+            </div>
+            <div class="field-row">
+              <div><label class="field-label">Phone / WhatsApp</label><input type="tel" class="field" name="phone"></div>
+              <div><label class="field-label">Country</label><input type="text" class="field" name="country"></div>
+            </div>
+            <div class="step-actions"><button type="button" class="btn btn-dark step-back">Back</button><button type="button" class="btn btn-solid step-next">Continue</button></div>
+          </div>
+
+          <!-- Step 5: summary -->
+          <div class="step-pane" data-pane="4">
+            <div id="summaryBox"></div>
+            <div class="step-actions"><button type="button" class="btn btn-dark step-back">Back</button><button type="submit" class="btn btn-solid">Send Reservation Request</button></div>
+          </div>
+
+          <!-- Confirmation -->
+          <div class="step-pane" data-pane="confirm">
+            <div class="confirm-pane">
+              <div class="eyebrow" style="justify-content:center;">Request Received</div>
+              <h3>Your concierge will reply within one hour.</h3>
+              <p>A confirmation has been noted for <strong id="confirmName">you</strong>. No further action is needed — Amarta will reach out directly.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">Questions, Answered Quietly</div>
+        <h2 class="reveal">Before you ask.</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q"><span>Why only five residences?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Because scale and privacy are opposites. Five is the number our concierge team can know personally — every guest, every preference, without a system between them.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Can I see photographs of all five villas?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Three are shown publicly. Residences IV and V are shared only once your reservation request has been confirmed, in keeping with the privacy our existing guests are promised.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Do you accept walk-in or last-minute inquiries?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes, though availability is limited by design. Your concierge will tell you plainly if a residence cannot accommodate the dates you have in mind.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>What is included in the Concierge service?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>One assigned point of contact from booking through departure, covering transport, dining, in-villa staffing, and any experience arranged on your behalf.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How far in advance should I reserve?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Most guests reserve six to twelve weeks ahead. Residence IV and V requests can take longer, given the additional review.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="wordmark">Amarta</div>
+        <p>Five private residences on a single cliff. Reservations are reviewed personally, never automated.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Visit</h5>
+        <a href="#villas">Residences</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#journey">Arrival Journey</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <p>concierge@amarta.com</p>
+        <p>+62 000 0000 0000</p>
+        <p>WhatsApp Butler Line</p>
+      </div>
+      <div class="foot-col">
+        <h5>Elsewhere</h5>
+        <a href="#">Instagram</a>
+        <a href="#">Journal</a>
+        <a href="#reserve">Request to Reserve</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Amarta Private Residences</span>
+      <span>Bali, Indonesia — By Invitation</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE THUMB CTA -->
+<div class="thumb-cta" id="thumbCta">
+  <a href="#reserve" class="btn">Request to Reserve</a>
+</div>
+
+<script>
+(function(){
+  // ---------- GOOGLE SHEETS CONNECTION ----------
+  // Paste the Web App URL you get from deploying the Apps Script below.
+  // Until this is set, the form still works but only shows a confirmation
+  // locally — nothing is recorded anywhere.
+  const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwmIJzTonAICaNpiq8QA4qiYJEx4yoWjwgHdKTN8R8Pi2YicU7BHGP34eJoQGOOnCgbBw/exec';
+
+  // ---------- NAV ----------
+  const nav = document.getElementById('nav');
+  const thumbCta = document.getElementById('thumbCta');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    thumbCta.classList.toggle('show', y > window.innerHeight * 0.9);
+  }, { passive:true });
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // ---------- REVEAL ON SCROLL ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold:.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---------- MERIDIAN ----------
+  const fill = document.getElementById('meridianFill');
+  const dot = document.getElementById('meridianDot');
+  const ticks = document.querySelectorAll('.meridian-tick');
+  function updateMeridian(){
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    fill.style.height = (pct*100) + '%';
+    dot.style.top = (pct*100) + '%';
+    const stageIdx = Math.min(4, Math.floor(pct*5));
+    ticks.forEach((t,i) => t.classList.toggle('active', i === stageIdx));
+  }
+  window.addEventListener('scroll', updateMeridian, { passive:true });
+  updateMeridian();
+
+  // ---------- VILLA RAIL ----------
+  const rail = document.getElementById('villaRail');
+  document.getElementById('railNext').addEventListener('click', () => rail.scrollBy({left: rail.clientWidth*0.85, behavior:'smooth'}));
+  document.getElementById('railPrev').addEventListener('click', () => rail.scrollBy({left: -rail.clientWidth*0.85, behavior:'smooth'}));
+
+  // ---------- CHOICE CARDS (reservation) ----------
+  document.querySelectorAll('.choice-card').forEach(card => {
+    const input = card.querySelector('input');
+    const sync = () => card.classList.toggle('checked', input.checked);
+    input.addEventListener('change', () => {
+      if (input.type === 'radio') {
+        card.closest('.choice-grid').querySelectorAll('.choice-card').forEach(c => c.classList.remove('checked'));
+      }
+      sync();
+    });
+    sync();
+  });
+
+  // ---------- TESTIMONIALS ----------
+  const testimonials = [
+    { q:'"We told no one where we were. Two weeks later, we still hadn\'t wanted to."', a:'A Founder, Singapore' },
+    { q:'"I have stayed in most of the world\'s well-known hotels. This is the first place that felt like it was mine, briefly."', a:'An Art Collector, London' },
+    { q:'"Our concierge remembered a request we\'d made in passing, eleven months earlier, at a different residence."', a:'A Family Office Principal, Zürich' }
+  ];
+  let tIdx = 0;
+  const testiQuote = document.getElementById('testiQuote');
+  const testiAttr = document.getElementById('testiAttr');
+  const testiDots = document.querySelectorAll('#testiDots button');
+  function showTesti(i){
+    tIdx = i;
+    testiQuote.style.opacity = 0;
+    testiAttr.style.opacity = 0;
+    setTimeout(() => {
+      testiQuote.textContent = testimonials[i].q;
+      testiAttr.textContent = testimonials[i].a;
+      testiQuote.style.transition = 'opacity .5s ease';
+      testiAttr.style.transition = 'opacity .5s ease';
+      testiQuote.style.opacity = 1;
+      testiAttr.style.opacity = 1;
+    }, 250);
+    testiDots.forEach((d,idx) => d.classList.toggle('active', idx===i));
+  }
+  testiDots.forEach(d => d.addEventListener('click', () => showTesti(parseInt(d.dataset.i))));
+  setInterval(() => showTesti((tIdx+1) % testimonials.length), 7000);
+
+  // ---------- FAQ ----------
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+      if (!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  // ---------- RESERVATION STEPPER ----------
+  const panes = document.querySelectorAll('.step-pane');
+  const pills = document.querySelectorAll('.step-pill');
+  let step = 0;
+  function goTo(i){
+    step = i;
+    panes.forEach(p => p.classList.toggle('active', p.dataset.pane == String(i)));
+    pills.forEach(p => {
+      const idx = parseInt(p.dataset.step);
+      p.classList.toggle('active', idx === i);
+    });
+  }
+  document.querySelectorAll('.step-next').forEach(btn => btn.addEventListener('click', () => {
+    if (step === 3) buildSummary();
+    goTo(Math.min(4, step+1));
+  }));
+  document.querySelectorAll('.step-back').forEach(btn => btn.addEventListener('click', () => goTo(Math.max(0, step-1))));
+  pills.forEach(p => p.addEventListener('click', () => goTo(parseInt(p.dataset.step))));
+
+  function buildSummary(){
+    const form = document.getElementById('reserveForm');
+    const fd = new FormData(form);
+    const residence = fd.get('residence') || '—';
+    const arrival = fd.get('arrival') || '—';
+    const departure = fd.get('departure') || '—';
+    const exps = fd.getAll('exp');
+    const name = fd.get('name') || '—';
+    const box = document.getElementById('summaryBox');
+    box.innerHTML = `
+      <div class="summary-line"><span>Residence</span><span>${residence}</span></div>
+      <div class="summary-line"><span>Arrival</span><span>${arrival}</span></div>
+      <div class="summary-line"><span>Departure</span><span>${departure}</span></div>
+      <div class="summary-line"><span>Experiences</span><span>${exps.length ? exps.join(', ') : '—'}</span></div>
+      <div class="summary-line"><span>Guest</span><span>${name}</span></div>
+    `;
+  }
+
+  document.getElementById('reserveForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {
+      residence: fd.get('residence') || '',
+      arrival: fd.get('arrival') || '',
+      departure: fd.get('departure') || '',
+      experiences: fd.getAll('exp'),
+      name: fd.get('name') || '',
+      email: fd.get('email') || '',
+      phone: fd.get('phone') || '',
+      country: fd.get('country') || ''
+    };
+
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Sending…';
+    submitBtn.disabled = true;
+
+    try {
+      if (SHEET_WEBHOOK_URL && SHEET_WEBHOOK_URL.indexOf('https://') === 0) {
+        // 'no-cors' + text/plain avoids a CORS preflight against Apps Script,
+        // which doesn't return CORS headers. We can't read the response back,
+        // so we treat "the request didn't throw" as success.
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        console.warn('SHEET_WEBHOOK_URL is not configured — reservation was not recorded to Google Sheets.');
+      }
+
+      document.getElementById('confirmName').textContent = payload.name || 'you';
+      panes.forEach(p => p.classList.remove('active'));
+      document.querySelector('[data-pane="confirm"]').classList.add('active');
+      document.getElementById('stepperHead').style.display = 'none';
+    } catch (err) {
+      console.error('Reservation submit failed:', err);
+      submitBtn.textContent = 'Something went wrong — try again';
+      submitBtn.disabled = false;
+      setTimeout(() => { submitBtn.textContent = originalLabel; }, 3000);
+    }
+  });
+})();
+</script>
+</body>
+</html>
